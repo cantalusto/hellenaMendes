@@ -270,21 +270,14 @@
   padding-right: max(clamp(20px, 2vw, 40px), env(safe-area-inset-right, 0px));
 }
 .header > .wordmark {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  transition: opacity 0.25s;
-}
-.header.at-top > .wordmark {
-  visibility: hidden;
-  opacity: 0;
+  flex-shrink: 0;
 }
 .header.at-top {
   background: var(--paper);
   border-bottom-color: transparent;
 }
 .navigation {
-  gap: 25px;
+  gap: clamp(12px, 1.55vw, 28px);
 }
 .navigation a {
   font-size: 12px;
@@ -358,21 +351,10 @@
   .header-socials {
     display: none;
   }
-  .header > .wordmark {
-    display: none;
-  }
 }
 @media (max-width: 760px) {
   .header {
     height: calc(64px + env(safe-area-inset-top, 0px));
-  }
-  .header > .wordmark {
-    position: static;
-    transform: none;
-  }
-  .header.at-top > .wordmark {
-    visibility: visible;
-    opacity: 1;
   }
   .header-cta {
     font-size: 11px;

@@ -227,8 +227,9 @@ function Header({ onContact }) {
   const nav = useRef(null);
   const links = [
     { id: "top", label: "Início" },
-    { id: "services", label: "Serviços" },
     { id: "works", label: "Trabalhos" },
+    { id: "about", label: "Sobre" },
+    { id: "services", label: "Serviços" },
     { id: "gallery", label: "Galeria" },
     { id: "contact", label: "Contato" },
   ];
@@ -487,9 +488,9 @@ function About() {
             lado.
           </p>
           <p>
-            Entre Recife e qualquer lugar, uno repertório visual, pesquisa e
-            sensibilidade para transformar histórias em marcas com
-            personalidade.
+            Faço estágio em Psicologia no Colégio Damas, onde trabalho com
+            crianças autistas. No design, uno repertório visual, pesquisa e
+            escuta para criar marcas com personalidade.
           </p>
           <div className="about-facts">
             <div>
@@ -519,7 +520,12 @@ function About() {
           {WORKS.map((work) => (
             <details className="experience" key={work.title}>
               <summary>
-                <span>{work.title}</span>
+                <span className="experience-name">
+                  {work.title}
+                  {work.role && (
+                    <span className="experience-role">{work.role}</span>
+                  )}
+                </span>
                 <span className="experience-year">{work.year}</span>
                 <span className="detail-plus">
                   <Plus />

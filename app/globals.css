@@ -360,7 +360,7 @@ h2 .serif {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 10px;
   background: #e6e4da;
 }
 .project-image > img {
@@ -439,7 +439,7 @@ h2 .serif {
 }
 .project-info p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 7px;
   line-height: 1.6;
 }
@@ -503,10 +503,10 @@ h2 .serif {
   margin-bottom: 28px;
 }
 .about-copy > p {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   color: #c5c6bb;
-  max-width: 440px;
+  max-width: 48ch;
   margin-top: 15px;
 }
 .about-facts {
@@ -562,6 +562,16 @@ summary::-webkit-details-marker {
 }
 .experience {
   border-bottom: 1px solid #55574a;
+}
+.experience-name {
+  min-width: 0;
+  line-height: 1.45;
+}
+.experience-role {
+  display: block;
+  margin-top: 4px;
+  color: #ff956f;
+  font-size: 12px;
 }
 .experience-year {
   margin-left: auto;
@@ -738,7 +748,7 @@ details[open] > summary .detail-plus svg {
   margin-bottom: 18px;
   background: #deddd3;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 .gallery-piece img {
   width: 100%;
@@ -769,6 +779,14 @@ details[open] > summary .detail-plus svg {
 .gallery-piece:hover > span,
 .gallery-piece:focus-visible > span {
   opacity: 1;
+}
+@media (hover: none) {
+  .gallery-piece > span {
+    padding: 8px 10px;
+    background: #191b1aee;
+    color: #fff;
+    opacity: 1;
+  }
 }
 .footer {
   background: var(--orange);
@@ -1216,7 +1234,7 @@ textarea {
     font-size: 21px;
   }
   .project-info p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .about {
     padding-block: 65px;
@@ -1231,7 +1249,7 @@ textarea {
     margin-inline: auto;
   }
   .about-copy h2 {
-    font-size: 54px;
+    font-size: clamp(40px, 12.5vw, 54px);
   }
   .about-copy > p {
     max-width: 100%;

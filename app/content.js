@@ -42,6 +42,14 @@ export const SERVICES = [
 
 export const WORKS = [
   {
+    title: "Colégio Damas",
+    role: "Estágio em Psicologia",
+    year: "Atual",
+    description:
+      "Estágio em Psicologia no Colégio Damas, com atuação junto a crianças autistas no contexto escolar.",
+    skills: ["Psicologia", "Contexto escolar"],
+  },
+  {
     tag: "Marketing",
     title: "DigitalNest — Designer & Social Media",
     year: "Atual",
