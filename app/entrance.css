@@ -261,46 +261,74 @@
   visibility: hidden;
 }
 .entrance-button {
+  --slide-inset: 6px;
+  --slide-thumb: 44px;
+  position: relative;
+  isolation: isolate;
   grid-area: action;
   align-self: start;
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  width: min(100%, 320px);
   min-height: 56px;
   margin-top: clamp(16px, 3.8vh, 42px);
-  padding: 6px 6px 6px 22px;
+  padding: 8px 16px 8px calc(var(--slide-thumb) + 16px);
   border-radius: 100px;
   background: #191b1a;
   color: #fff8ef;
   font-size: 14px;
   font-weight: 700;
-  transition:
-    background 0.25s,
-    color 0.25s;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.entrance-button span {
+.entrance-button-label {
+  opacity: max(0, calc(1 - var(--slide-progress) * 2));
+  transition: opacity 180ms ease-out;
+}
+.entrance-slide-rail {
+  position: absolute;
+  inset: var(--slide-inset) calc(var(--slide-inset) + var(--slide-thumb))
+    var(--slide-inset) var(--slide-inset);
+  pointer-events: none;
+}
+.entrance-slide-fill,
+.entrance-slide-thumb {
+  position: absolute;
+  top: 50%;
+  height: var(--slide-thumb);
+  transform: translateY(-50%);
+  border-radius: 100px;
+}
+.entrance-slide-fill {
+  left: 0;
+  width: calc(var(--slide-progress) * 100% + var(--slide-thumb));
+  background: #b84a2c;
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.entrance-slide-thumb {
+  left: calc(var(--slide-progress) * 100%);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: var(--slide-thumb);
   background: #ff784b;
   color: #191b1a;
-  transition: transform 0.25s;
+  transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms;
 }
 .entrance-button svg {
-  width: 19px;
-  height: 19px;
+  width: 23px;
+  height: 23px;
 }
 @media (hover: hover) {
-  .entrance-button:hover {
-    background: #353631;
+  .entrance-button:hover .entrance-slide-thumb {
+    background: #ff936e;
   }
-  .entrance-button:hover span {
-    transform: rotate(12deg);
-  }
+}
+.entrance-button.is-dragging {
+  cursor: grabbing;
+}
+.entrance-button.is-dragging span {
+  transition: none;
 }
 .entrance-button:disabled {
   cursor: default;
@@ -371,13 +399,11 @@
     height: max(210px, 64svh);
   }
   .entrance-button {
-    width: auto;
     margin-top: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .entrance-layout,
-  .entrance-button,
   .entrance-button span {
     transition: none;
   }

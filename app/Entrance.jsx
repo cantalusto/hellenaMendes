@@ -5,14 +5,19 @@ import { Arrow, Star, Close } from "./Icons";
 import Perception from "./Perception";
 
 const SESSION_KEY = "hellena-experience-entered-v1";
+const SLIDE_THRESHOLD = 0.9;
 
 export default function Entrance({ onEnter, replay = false }) {
   const dialog = useRef(null);
   const button = useRef(null);
+  const rail = useRef(null);
+  const gesture = useRef(null);
   const title = useRef(null);
   const timer = useRef(null);
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     // Browser refreshes (including Ctrl+F5) replay the entrance.
@@ -41,6 +46,9 @@ export default function Entrance({ onEnter, replay = false }) {
 
   const enter = () => {
     if (leaving) return;
+    gesture.current = null;
+    setDragging(false);
+    setProgress(1);
     try {
       sessionStorage.setItem(SESSION_KEY, "true");
     } catch {}
@@ -67,6 +75,37 @@ export default function Entrance({ onEnter, replay = false }) {
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
     else timer.current = setTimeout(finish, 450);
+  };
+
+  const startSlide = (event) => {
+    if (gesture.current || !event.isPrimary || event.button !== 0) return;
+    const distance = rail.current.getBoundingClientRect().width;
+    if (distance <= 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    gesture.current = { id: event.pointerId, startX: event.clientX, distance };
+    setDragging(true);
+  };
+
+  const moveSlide = (event) => {
+    const active = gesture.current;
+    if (!active || active.id !== event.pointerId) return;
+    const fraction = (event.clientX - active.startX) / active.distance;
+    setProgress(Math.max(0, Math.min(fraction, 1)));
+  };
+
+  const endSlide = (event) => {
+    const active = gesture.current;
+    if (!active || active.id !== event.pointerId) return;
+    gesture.current = null;
+    setDragging(false);
+    if (
+      event.type === "pointerup" &&
+      event.clientX - active.startX >= active.distance * SLIDE_THRESHOLD
+    ) {
+      enter();
+    } else {
+      setProgress(0);
+    }
   };
 
   return (
@@ -114,13 +153,25 @@ export default function Entrance({ onEnter, replay = false }) {
           </div>
           <button
             ref={button}
-            className="entrance-button"
-            onClick={enter}
+            type="button"
+            className={`entrance-button${dragging ? " is-dragging" : ""}`}
+            style={{ "--slide-progress": progress }}
+            onPointerDown={startSlide}
+            onPointerMove={moveSlide}
+            onPointerUp={endSlide}
+            onPointerCancel={endSlide}
+            onLostPointerCapture={endSlide}
+            onClick={(event) => {
+              if (event.detail === 0) enter();
+            }}
             disabled={leaving}
           >
-            Entrar no portfólio{" "}
-            <span>
-              <Arrow />
+            <span className="entrance-button-label">Deslize para entrar</span>
+            <span className="entrance-slide-rail" ref={rail} aria-hidden="true">
+              <span className="entrance-slide-fill" />
+              <span className="entrance-slide-thumb">
+                <Arrow direction="right" />
+              </span>
             </span>
           </button>
         </div>
